@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор случайных решений</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        function Sparkles({ className }) {
+            return (
+                <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+            );
+        }
+
+        function Plus({ className }) {
+            return (
+                <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                </svg>
+            );
+        }
+
+        function Shuffle({ className }) {
+            return (
+                <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                </svg>
+            );
+        }
+
+        function Film({ className }) {
+            return (
+                <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />
+                </svg>
+            );
+        }
+
+        function Utensils({ className }) {
+            return (
+                <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+            );
+        }
+
+        function Activity({ className }) {
+            return (
+                <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+            );
+        }
+
+        function HelpCircle({ className }) {
+            return (
+                <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            );
+        }
+
+        function DecisionMaker() {
+            const [customOptions, setCustomOptions] = useState([]);
+            const [inputValue, setInputValue] = useState('');
+            const [result, setResult] = useState(null);
+            const [isSpinning, setIsSpinning] = useState(false);
+            const [category, setCategory] = useState(null);
+
+            const presets = {
+                food: [
+                    'Пицца Маргарита', 'Суши ассорти', 'Бургер с беконом', 'Паста Карбонара', 
+                    'Шаурма с курицей', 'Греческий салат', 'Рамен', 'Стейк рибай',
+                    'Фалафель', 'Том Ям', 'Пад Тай', 'Ризотто с грибами',
+                    'Тако', 'Буррито', 'Лазанья', 'Цезарь с креветками',
+                    'Хумус с питой', 'Карри с курицей', 'Фо Бо', 'Димсамы',
+                    'Хачапури по-аджарски', 'Кебаб', 'Поке боул', 'Утка по-пекински',
+                    'Борщ', 'Пельмени', 'Блины', 'Роллы Филадельфия',
+                    'Чизбургер', 'Греческий гирос'
+                ],
+                movies: [
+                    'Начало', 'Интерстеллар', 'Побег из Шоушенка', 'Криминальное чтivo', 
+                    'Зелёная миля', 'Форрест Гамп', 'Бойцовский клуб', 'Матрица',
+                    'Властелин колец', 'Тёмный рыцарь', 'Леон', 'Список Шиндлера',
+                    '1+1', 'Назад в будущее', 'Гладиатор', 'Жизнь прекрасна',
+                    'Игры разума', 'Семь', 'Престиж', 'Остров проклятых',
+                    'Gran Torino', 'Достучаться до небес', 'Малхолланд Драйв', 'Амели',
+                    'Старикам тут не место', 'Дюна', 'Всё везде и сразу', 'Паразиты',
+                    'Джокер', 'Драйв', 'Бегущий по лезвию 2049', 'Однажды в Голливуде',
+                    'Ла-Ла Ленд', 'Оппенгеймер', 'Барби', 'Форма воды',
+                    'Три билборда', 'Номер 9', 'Прибытие', 'Побег из Алькатраса',
+                    'Славные парни', 'Kingsman', 'Джон Уик', 'Безумный Макс',
+                    'Гран Отель Будапешт', 'Мстители', 'Люди Икс', 'Дэдпул',
+                    'Джентльмены', 'Достать ножи'
+                ],
+                activities: [
+                    'Погулять в парке', 'Сходить в кино', 'Почитать книгу', 'Поиграть в видеоигры',
+                    'Посмотреть сериал', 'Заняться спортом', 'Встретиться с друзьями', 'Остаться дома и отдохнуть',
+                    'Сходить в музей', 'Посетить выставку', 'Покататься на велосипеде', 'Пойти в бассейн',
+                    'Устроить пикник', 'Поиграть в настольные игры', 'Сходить в театр', 'Послушать подкаст',
+                    'Приготовить новое блюдо', 'Заняться йогой', 'Медитировать', 'Нарисовать что-нибудь',
+                    'Послушать музыку', 'Убраться дома', 'Сходить в кафе', 'Посмотреть стендап',
+                    'Пойти на концерт', 'Сходить в боулинг', 'Поиграть в бильярд', 'Посетить зоопарк',
+                    'Прогуляться по набережной', 'Устроить фотосессию'
+                ],
+                yesno: ['Да', 'Нет', 'Возможно', 'Определённо да', 'Определённо нет', 'Спроси позже', 'Лучше не надо', 'Почему бы и нет']
+            };
+
+            const addOption = () => {
+                if (inputValue.trim() && !customOptions.includes(inputValue.trim())) {
+                    setCustomOptions([...customOptions, inputValue.trim()]);
+                    setInputValue('');
+                    setResult(null);
+                    setCategory('custom');
+                }
+            };
+
+            const makeDecision = () => {
+                let optionsToUse = [];
+                
+                if (category === 'custom') {
+                    optionsToUse = customOptions;
+                } else if (category && presets[category]) {
+                    optionsToUse = presets[category];
+                }
+                
+                if (optionsToUse.length === 0) return;
+                
+                setIsSpinning(true);
+                setResult(null);
+                
+                let count = 0;
+                const interval = setInterval(() => {
+                    const randomIndex = Math.floor(Math.random() * optionsToUse.length);
+                    setResult(optionsToUse[randomIndex]);
+                    count++;
+                    
+                    if (count > 20) {
+                        clearInterval(interval);
+                        const finalIndex = Math.floor(Math.random() * optionsToUse.length);
+                        setResult(optionsToUse[finalIndex]);
+                        setIsSpinning(false);
+                    }
+                }, 80);
+            };
+
+            const handleKeyPress = (e) => {
+                if (e.key === 'Enter') {
+                    addOption();
+                }
+            };
+
+            const selectCategory = (cat) => {
+                setCategory(cat);
+                setResult(null);
+            };
+
+            const getCategoryInfo = () => {
+                if (category === 'food') return { icon: '🍕', name: 'Еда' };
+                if (category === 'movies') return { icon: '🎬', name: 'Фильмы' };
+                if (category === 'activities') return { icon: '🎯', name: 'Занятия' };
+                if (category === 'yesno') return { icon: '❓', name: 'Да/Нет' };
+                if (category === 'custom') return { icon: '✨', name: 'Мои варианты' };
+                return null;
+            };
+
+            const canMakeDecision = () => {
+                if (category === 'custom') return customOptions.length > 0;
+                return category !== null;
+            };
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 flex items-center justify-center p-4">
+                    <div className="bg-white rounded-3xl shadow-2xl p-8 w-full max-w-2xl">
+                        <div className="text-center mb-8">
+                            <div className="inline-block bg-gradient-to-r from-blue-500 to-purple-500 p-4 rounded-full mb-4">
+                                <Sparkles className="w-8 h-8 text-white" />
+                            </div>
+                            <h1 className="text-4xl font-bold text-gray-800 mb-2">Генератор решений</h1>
+                            <p className="text-gray-500">Не можешь выбрать? Я помогу! ✨</p>
+                        </div>
+
+                        <div className="mb-8">
+                            <p className="text-sm font-semibold text-gray-600 mb-4 text-center">Выбери категорию:</p>
+                            <div className="grid grid-cols-2 gap-3">
+                                <button
+                                    onClick={() => selectCategory('food')}
+                                    className={`p-6 rounded-2xl font-semibold text-lg transition transform hover:scale-105 ${
+                                        category === 'food'
+                                            ? 'bg-gradient-to-br from-orange-400 to-red-500 text-white shadow-2xl scale-105'
+                                            : 'bg-gradient-to-br from-orange-100 to-red-100 text-gray-700 hover:shadow-lg'
+                                    }`}
+                                >
+                                    <Utensils className="w-8 h-8 mx-auto mb-2" />
+                                    <div>Еда</div>
+                                </button>
+
+                                <button
+                                    onClick={() => selectCategory('movies')}
+                                    className={`p-6 rounded-2xl font-semibold text-lg transition transform hover:scale-105 ${
+                                        category === 'movies'
+                                            ? 'bg-gradient-to-br from-purple-400 to-pink-500 text-white shadow-2xl scale-105'
+                                            : 'bg-gradient-to-br from-purple-100 to-pink-100 text-gray-700 hover:shadow-lg'
+                                    }`}
+                                >
+                                    <Film className="w-8 h-8 mx-auto mb-2" />
+                                    <div>Фильмы</div>
+                                </button>
+
+                                <button
+                                    onClick={() => selectCategory('activities')}
+                                    className={`p-6 rounded-2xl font-semibold text-lg transition transform hover:scale-105 ${
+                                        category === 'activities'
+                                            ? 'bg-gradient-to-br from-green-400 to-teal-500 text-white shadow-2xl scale-105'
+                                            : 'bg-gradient-to-br from-green-100 to-teal-100 text-gray-700 hover:shadow-lg'
+                                    }`}
+                                >
+                                    <Activity className="w-8 h-8 mx-auto mb-2" />
+                                    <div>Занятия</div>
+                                </button>
+
+                                <button
+                                    onClick={() => selectCategory('yesno')}
+                                    className={`p-6 rounded-2xl font-semibold text-lg transition transform hover:scale-105 ${
+                                        category === 'yesno'
+                                            ? 'bg-gradient-to-br from-blue-400 to-indigo-500 text-white shadow-2xl scale-105'
+                                            : 'bg-gradient-to-br from-blue-100 to-indigo-100 text-gray-700 hover:shadow-lg'
+                                    }`}
+                                >
+                                    <HelpCircle className="w-8 h-8 mx-auto mb-2" />
+                                    <div>Да/Нет</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div className="mb-6 p-6 bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl border-2 border-dashed border-yellow-300">
+                            <p className="text-sm font-semibold text-gray-700 mb-3 text-center">
+                                Или добавь свои варианты:
+                            </p>
+                            <div className="flex gap-2">
+                                <input
+                                    type="text"
+                                    value={inputValue}
+                                    onChange={(e) => setInputValue(e.target.value)}
+                                    onKeyPress={handleKeyPress}
+                                    placeholder="Мой вариант..."
+                                    className="flex-1 px-4 py-3 border-2 border-yellow-200 rounded-xl focus:border-yellow-400 focus:outline-none transition bg-white"
+                                />
+                                <button
+                                    onClick={addOption}
+                                    className="px-6 py-3 bg-gradient-to-r from-yellow-400 to-orange-400 text-white rounded-xl hover:opacity-90 transition flex items-center gap-2 font-semibold shadow-lg"
+                                >
+                                    <Plus className="w-5 h-5" />
+                                </button>
+                            </div>
+                            {customOptions.length > 0 && (
+                                <div className="mt-3 text-sm text-gray-600 text-center">
+                                    Добавлено вариантов: {customOptions.length}
+                                </div>
+                            )}
+                        </div>
+
+                        {category && getCategoryInfo() && (
+                            <div className="mb-6 text-center">
+                                <div className="inline-block bg-gray-100 px-6 py-3 rounded-full">
+                                    <span className="text-2xl mr-2">{getCategoryInfo().icon}</span>
+                                    <span className="font-semibold text-gray-700">
+                                        {getCategoryInfo().name}
+                                    </span>
+                                </div>
+                            </div>
+                        )}
+
+                        <button
+                            onClick={makeDecision}
+                            disabled={!canMakeDecision() || isSpinning}
+                            className={`w-full py-6 rounded-2xl font-bold text-xl transition flex items-center justify-center gap-3 ${
+                                !canMakeDecision() || isSpinning
+                                    ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                                    : 'bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-white hover:shadow-2xl hover:scale-105 transform'
+                            }`}
+                        >
+                            <Shuffle className={`w-6 h-6 ${isSpinning ? 'animate-spin' : ''}`} />
+                            {isSpinning ? 'Выбираю...' : 'Выбрать случайно!'}
+                        </button>
+
+                        {result && !isSpinning && (
+                            <div className="mt-8 text-center">
+                                <p className="text-gray-600 text-lg mb-3">🎉 Твой выбор:</p>
+                                <div className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 p-1 rounded-2xl animate-pulse">
+                                    <div className="bg-white rounded-xl py-8 px-6">
+                                        <p className="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500">
+                                            {result}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {!category && customOptions.length === 0 && (
+                            <div className="mt-6 text-center text-gray-400">
+                                <p>Выбери категорию или добавь свои варианты 👆</p>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<DecisionMaker />, document.getElementById('root'));
+    </script>
+</body>
+</html>
